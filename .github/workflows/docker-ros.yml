@@ -23,7 +23,7 @@ jobs:
         with:
           platform: amd64
           target: dev,run
-          base-image: rwthika/ros2:jazzy
+          base-image: rwthika/ros2:jazzy-ros-base-v26.11b
           image-name: ghcr.io/${{ github.repository }}/ros
           dev-image-name: ghcr.io/${{ github.repository }}/ros
           slim-image-name: ghcr.io/${{ github.repository }}/ros
