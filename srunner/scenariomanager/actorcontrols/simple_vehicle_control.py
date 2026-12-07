@@ -325,6 +325,9 @@ class SimpleVehicleControl(BasicControl):
         direction_norm = math.sqrt(direction.x**2 + direction.y**2)
         velocity.x = direction.x / direction_norm * target_speed
         velocity.y = direction.y / direction_norm * target_speed
+        # Keep the vertical velocity of the physics simulation. With 0, gravity acts only within one step,
+        # so the vehicle sinks at most about 0.3 m/s and lifts off the road downhill.
+        velocity.z = self._actor.get_velocity().z
 
         self._actor.set_target_velocity(velocity)
 

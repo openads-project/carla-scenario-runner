@@ -34,6 +34,7 @@ Based on ScenarioRunner v1.0 for CARLA 1.0.0 (Unreal Engine 5.8), including the 
 - Added `ScenarioState` to track whether a scenario is running, route completion, and route-action result callbacks; upstream removed the `CarlaDataProvider` that held these checks before.
 - Sent intermediate route waypoints to the ROS 2 route planning module for RouteActions; trajectories still send only their destination.
 - Removed the heading check when filtering interpolated route waypoints, so routes with sharp turns are no longer truncated.
+- Fixed vehicles of `simple_vehicle_control` lifting off the road downhill. The controller set the vertical velocity to 0 in every step, so the vehicles sank at most about 0.3 m/s; on the motorway of Town04 they flew up to 6 m above the road and hit traffic light arms. The controller now keeps the vertical velocity of the physics simulation.
 
 ## Build, CI and runtime environment
 
