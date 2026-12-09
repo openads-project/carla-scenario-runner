@@ -216,7 +216,8 @@ def handle_actor_batch(batch, tick=True):
     if client is None:
         raise ValueError("class member 'client' not initialized yet")
 
-    responses = client.apply_batch_sync(batch, tick)
+    # In passive mode the batch must not tick the world: _wait_for_actors() waits for the tick master instead
+    responses = client.apply_batch_sync(batch, tick and not SimulationData.is_passive())
     _wait_for_actors(tick)
 
     actor_ids = [r.actor_id for r in responses if not r.error]

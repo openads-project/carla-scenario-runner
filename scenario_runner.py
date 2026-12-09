@@ -111,6 +111,10 @@ class ScenarioRunner(object):
         """
         self._args = args
 
+        # --passive: another client is the tick master. Set before any world is prepared,
+        # also by the scenario configurations that load a map.
+        SimulationData.set_passive(self._args.passive)
+
         # Registered once, so --scenario and --route resolve the same classes.
         ScenarioClassLoader.set_additional_paths(args.additionalScenario)
 
@@ -655,6 +659,9 @@ def main():
                         help='Seed used by the TrafficManager (default: 0)')
     parser.add_argument('--sync', action='store_true',
                         help='Forces the simulation to run synchronously')
+    parser.add_argument('--passive', action='store_true',
+                        help='Never tick the world, only wait for the ticks of another client that is the tick '
+                             'master. Not with --sync or --agent')
     parser.add_argument('--list', action="store_true", help='List all supported scenarios and exit')
     parser.add_argument('--frameRate', default='20', type=float,
                         help='Frame rate (Hz) to use in \'sync\' mode (default: 20)')
@@ -745,6 +752,11 @@ def main():
 
     if arguments.agent:
         arguments.sync = True
+
+    if arguments.passive and arguments.sync:
+        print("--passive cannot be used together with --sync or --agent: these make this client the tick master\n\n")
+        parser.print_help(sys.stdout)
+        return 1
 
     scenario_runner = None
     result = True
