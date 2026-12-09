@@ -661,7 +661,7 @@ def main():
                         help='Forces the simulation to run synchronously')
     parser.add_argument('--passive', action='store_true',
                         help='Never tick the world, only wait for the ticks of another client that is the tick '
-                             'master. Not with --sync or --agent')
+                             'master. Not with --sync, --agent, --reloadWorld or --route')
     parser.add_argument('--list', action="store_true", help='List all supported scenarios and exit')
     parser.add_argument('--frameRate', default='20', type=float,
                         help='Frame rate (Hz) to use in \'sync\' mode (default: 20)')
@@ -755,6 +755,12 @@ def main():
 
     if arguments.passive and arguments.sync:
         print("--passive cannot be used together with --sync or --agent: these make this client the tick master\n\n")
+        parser.print_help(sys.stdout)
+        return 1
+
+    if arguments.passive and arguments.reloadWorld:
+        print("--passive cannot be used together with --reloadWorld or --route: loading a map ticks a synchronous "
+              "world\n\n")
         parser.print_help(sys.stdout)
         return 1
 

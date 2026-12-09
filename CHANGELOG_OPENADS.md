@@ -22,7 +22,7 @@ Based on ScenarioRunner v1.0 for CARLA 1.0.0 (Unreal Engine 5.8), including the 
 - Fixed the cleanup when running several OpenSCENARIO files or routes; only the first scenario was cleaned up before.
 - Fixed `FollowTrajectoryAction` in the `Init` section, which raised a `TypeError` since the trajectory parsing was extended for OpenSCENARIO 1.1.
 - Fixed the `--scenario`, `--route` and `--openscenario2` modes, which failed with an `AttributeError` since folders of OpenSCENARIO files are supported. The files of a folder now run in alphabetical order.
-- Added `--passive` for a synchronous world that another client ticks. The runner never ticks, not even during setup (map load, actor spawning), and only waits for the other client's ticks. Without the option, the runner still ticks during setup, as before.
+- Added `--passive` for a synchronous world that another client ticks. The runner never ticks, not even during setup (actor spawning), and only waits for the other client's ticks. The scenario's map must already be loaded, because loading a map ticks the world, so `--reloadWorld` and `--route` are rejected. Without the option, the runner still ticks during setup, as before.
 
 ## ROS and controller integration
 

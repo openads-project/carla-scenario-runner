@@ -153,8 +153,8 @@ class SimulationData(object):
     def set_passive(flag):
         # type: (bool) -> None
         """
-        Set passive mode: another client is the tick master. This client then never ticks the 
-        world, it only waits for the tick master's ticks: ticking as well would add frames that 
+        Set passive mode: another client is the tick master. This client then never ticks the
+        world, it only waits for the tick master's ticks: ticking as well would add frames that
         bypass it. It applies to every world that prepare_world() stores and is kept across cleanup().
         """
         SimulationData._passive = flag
@@ -166,15 +166,6 @@ class SimulationData(object):
         @return whether another client is the tick master, see set_passive()
         """
         return SimulationData._passive
-
-    @staticmethod
-    def set_do_tick(flag):
-        # type: (bool) -> None
-        """
-        Set whether this client advances the world itself. False either because the
-        world is asynchronous, or because the manager is already ticking it
-        """
-        SimulationData._do_tick = flag
 
     @staticmethod
     def tick_world():
