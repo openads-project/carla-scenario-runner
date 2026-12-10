@@ -29,6 +29,7 @@ class SimulationData(object):
     _world = None               # type: carla.World
     _map = None                 # type: carla.Map
     _do_tick = False            # type: bool
+    _passive = False            # type: bool
     _ego_vehicle_route = None
     _traffic_manager_port = 8000
     _random_seed = 2000
@@ -59,7 +60,7 @@ class SimulationData(object):
         Store the world and build everything derived from it
         """
         SimulationData._world = world
-        SimulationData._do_tick = world.get_settings().synchronous_mode
+        SimulationData._do_tick = not SimulationData._passive and world.get_settings().synchronous_mode
         SimulationData._map = world.get_map()
         SimulationData._grp = GlobalRoutePlanner(SimulationData._map, 2.0)
         SimulationData.generate_spawn_points()
@@ -149,13 +150,22 @@ class SimulationData(object):
         return SimulationData._ego_vehicle_route
 
     @staticmethod
-    def set_do_tick(flag):
+    def set_passive(flag):
         # type: (bool) -> None
         """
-        Set whether this client advances the world itself. False either because the
-        world is asynchronous, or because the manager is already ticking it
+        Set passive mode: another client is the tick master. This client then never ticks the
+        world, it only waits for the tick master's ticks: ticking as well would add frames that
+        bypass it. It applies to every world that prepare_world() stores and is kept across cleanup().
         """
-        SimulationData._do_tick = flag
+        SimulationData._passive = flag
+
+    @staticmethod
+    def is_passive():
+        # type: () -> bool
+        """
+        @return whether another client is the tick master, see set_passive()
+        """
+        return SimulationData._passive
 
     @staticmethod
     def tick_world():

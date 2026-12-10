@@ -79,8 +79,11 @@ class AgentWrapper(object):
             sensor.listen(CallBack(sensor_spec['id'], sensor, self._agent.sensor_interface))
             self._sensors_list.append(sensor)
 
-        # Tick once to spawn the sensors
-        SimulationData.get_world().tick()
+        # Tick once to spawn the sensors, or in passive mode wait for the tick master's next tick
+        if SimulationData.is_passive():
+            SimulationData.get_world().wait_for_tick()
+        else:
+            SimulationData.get_world().tick()
 
     def cleanup(self):
         """
