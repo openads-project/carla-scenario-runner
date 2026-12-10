@@ -117,7 +117,7 @@ The global result is `FAILURE` if a required criterion failed, `TIMEOUT` if the 
 | `--host`, `--port` | `127.0.0.1`, `2000` | CARLA server to connect to. |
 | `--timeout` | `120.0` | Client timeout in seconds. Raise it for large maps. |
 | `--sync` | off | Run in synchronous mode, which is what reproducible runs need. |
-| `--passive` | off | For a synchronous world that another client ticks. The runner then never ticks the world, not even while it sets up the scenario and spawns the actors, it only waits for the other client's ticks. Without this option, the runner ticks a synchronous world during the setup, even without `--sync`. The scenario's map should already be loaded, because loading a map ticks the world. An OpenSCENARIO file whose map is not loaded yet still loads it. Do not use with `--sync`, `--agent`, `--reloadWorld` or `--route`. |
+| `--passive` | off | For a synchronous world ticked by another client: the runner never ticks, not even during setup as it otherwise does, and only waits for that client's ticks. Load the map beforehand (an OpenSCENARIO file still loads a missing one). Not with `--sync`, `--agent`, `--reloadWorld` or `--route`. |
 | `--frameRate` | `20` | Tick rate in synchronous mode. |
 | `--reloadWorld` | off | Reload the world, loading the scenario's town. |
 | `--repetitions` | `1` | Run the scenario N times. |
